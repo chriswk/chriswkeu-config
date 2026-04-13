@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: cert-manager-hcloud
+  namespace: cert-manager
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: chriswkeu
+  target:
+    creationPolicy: Owner
+  data:
+    - secretKey: hcloudToken
+      remoteRef:
+        key: "cert-manager-token"
+        property: "api-key"
+
