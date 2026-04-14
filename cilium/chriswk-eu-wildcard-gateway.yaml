@@ -22,9 +22,11 @@ spec:
           selector:
             matchLabels:
               shared-gateway-access: "true"
+      hostname: "*.chriswk.eu"
     - name: chriswk-eu-https
       protocol: HTTPS
       port: 443
+      hostname: "*.chriswk.eu"
       allowedRoutes:
         namespaces:
           from: Selector
